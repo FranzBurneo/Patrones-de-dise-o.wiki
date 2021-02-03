@@ -6,5 +6,5 @@ Estos patrones de diseño tienen que ver con la instanciación de clases o la cr
 Estos patrones de diseño tratan de organizar diferentes clases y objetos para formar estructuras más grandes y proporcionar nuevas funciones. 
 Los patrones de diseño estructural son Adaptador, Puente, Compuesto, Decorador, Fachada, Peso mosca, Datos de clase privada y Proxy. 
 ### Comportamiento
-Los patrones de conducta se refieren a la identificación de patrones de comunicación comunes entre objetos y la realización de estos patrones. 
+Los patrones de comportamiento se refieren a la identificación de patrones de comunicación comunes entre objetos y la realización de estos patrones. 
 Los patrones de comportamiento son Cadena de responsabilidad, Comando, Intérprete, Iterador, Mediador, Recuerdo, Objeto nulo, Observador, Estado, Estrategia, Método de plantilla, Visitante 
