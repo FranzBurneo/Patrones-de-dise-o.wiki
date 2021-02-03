@@ -1,1 +1,1 @@
-Welcome to the Patrones-de-dise-o wiki!
+BIENVENIDO A LA WIKI DE PATRONES DE DISEÑO CREADO POR: FRANZ BURNEO
