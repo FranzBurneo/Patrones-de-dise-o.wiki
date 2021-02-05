@@ -21,7 +21,7 @@ El patrón Adaptador permite que las clases que de otro modo serían incompatibl
 ## Code
 En el patrón de diseño del adaptador, una clase convierte la interfaz de una clase en lo que espera otra clase.
 
-En este ejemplo tenemos una _SimpleBookclase _ que tiene métodos _getAuthor()_ y _getTitle()_. El cliente espera un método _getAuthorAndTitle()_. Para "adaptar" _SimpleBook _para testAdapter tenemos una clase de adaptador _BookAdapter_, que toma una instancia de _SimpleBooky _usa los métodos _SimpleBook __getAuthor()_ y _getTitle()_ en su propio método _getAuthorAndTitle()_.
+En este ejemplo tenemos una _SimpleBookclase_ que tiene métodos _getAuthor()_ y _getTitle()_. El cliente espera un método _getAuthorAndTitle()_. Para "adaptar" _SimpleBook_ para testAdapter tenemos una clase de adaptador _BookAdapter_, que toma una instancia de _SimpleBooky_ usa los métodos _SimpleBook_ _getAuthor()_ y _getTitle()_ en su propio método _getAuthorAndTitle()_.
 
 Los adaptadores son útiles si desea utilizar una clase que no tiene los métodos exactos que necesita y no puede cambiar la clase original. El adaptador puede tomar los métodos a los que puede acceder en la clase original y adaptarlos a los métodos que necesite.
 
