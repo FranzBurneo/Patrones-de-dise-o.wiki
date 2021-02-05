@@ -5,6 +5,7 @@ Estrategia pertenece a los patrones de diseño de comportamiento, este patrón p
 ## Problema
 Una de las estrategias dominantes de los diseños orientados a objetos es el principio "open-close"
 La figura muestra cómo se logra de forma rutinaria: encapsular los detalles de la interfaz en una clase base y enterrar los detalles de la implementación en las clases derivadas. Los clientes pueden entonces acoplarse a una interfaz y no tener que experimentar el transtorno asociado con el cambio: ningún impacto cuando cambia el número de clases derivadas y ningún impacto cuando cambia la implementación de una clase derivada.
+
 ![](https://sourcemaking.com/files/v2/content/patterns/Strategy1.png)
 
 Los clientes deberían preferir el "nivel adicional de direccionamiento indirecto" que ofrece una interfaz (o una clase base abstracta). La interfaz captura la abstracción (es decir, la "ficción útil") que el cliente desea ejercer, y las implementaciones de esa interfaz están efectivamente ocultas.
