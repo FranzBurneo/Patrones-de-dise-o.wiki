@@ -26,6 +26,7 @@ Como resultado, no es necesario modificar el código del cliente cada vez que ag
 En el patrón Prototipo creamos un stándar para cada clase y clonamos ese objeto para crear nuevas instancias
 
 En este ejemplo encontramos una clase BookPrototype abstracta, con dos subclases específicas o concretas, _PHPBookPrototype_ y _SQLBookPrototype_. Para crear un objeto usando _PHPBookPrototype_ o _SQLBookPrototype_ llamamos al método clon.
+
 `<?php`
 
 `abstract class BookPrototype {`
