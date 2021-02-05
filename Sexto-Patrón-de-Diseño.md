@@ -19,6 +19,7 @@ Se Captura y externaliza el estado interno de un objeto para que pueda ser resta
 `import pickle` 
 
 `class Originator:`
+
 Creamos un memento que contenga una captura de su actual estado. Usamos el recuerdo para restaurar su estado interno.
 
     def __init__(self):
