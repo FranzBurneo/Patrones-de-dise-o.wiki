@@ -15,134 +15,132 @@ La entidad de interfaz podría representar una clase base abstracta o las expect
 En este ejemplo tenemos modos de transporte hacia un aeropuerto es un ejemplo de patrón Estrategia. 
 Existen varias opciones, como conducir el propio automóvil, tomar un taxi, un servicio de transporte al aeropuerto, un autobús urbano o un servicio de limusina. Para algunos aeropuertos, el metro y los helicópteros también están disponibles como medio de transporte al aeropuerto. Cualquiera de estos modos de transporte llevará al viajero al aeropuerto, y se pueden usar indistintamente. El viajero debe elegir la estrategia en función de las compensaciones entre costo, conveniencia y tiempo.
 ![](https://sourcemaking.com/files/v2/content/patterns/Strategy_example1.png)
+### Code
+En el Patrón de estrategia, un contexto elegirá la extensión concreta apropiada de una interfaz de clase.
 
-1. Definir la interfaz de una familia de algoritmos intercambiables
-2. Enterrar detalles de implementación del algoritmo en clases derivadas
-3. Las clases derivadas se pueden implementar utilizando el patrón de método de plantilla
-4. Los clientes del algoritmo se acoplan estrictamente a la interfaz
+En este ejemplo, la _StrategyContextclase_ fijará una estrategia de _StrategyCaps_, _StrategyExclaimo _ _StrategyStarsen_ función de un parámetro _StrategyContext_ recibe en instanciación. Cuando el método _showName()_ es llamado en _StrategyContextlo_ llamará al método _showName()_ en la estrategia que se establece.
 
-`// 1. Define the interface of the algorithm`
+`<?php`
 
-`interface Strategy {`
+`class StrategyContext {`
 
-    void solve();
-
-`}`
-
-`// 2. Bury implementation`
-
-`@SuppressWarnings("ALL")`
-
-`abstract class StrategySolution implements Strategy {`
-
-    // 3. Template Method
-
-    public void solve() {
-
-        start();
-
-        while (nextTry() && !isSolution()) {}
-
-        stop();
-
-    }
-
-    abstract void start();
-    abstract boolean nextTry();
-    abstract boolean isSolution();
-    abstract void stop();
-`}`
-
-`class FOO extends StrategySolution {`
-    `private int state = 1;`
-
-    protected void start() {
-        System.out.print("Start  ");
-    }
-
-    protected void stop() {
-        System.out.println("Stop");
-    }
-
-    protected boolean nextTry() {
-        System.out.print("NextTry-" + state++ + "  ");
-        return true;
-    }
-
-    protected boolean isSolution() {
-        System.out.print("IsSolution-" + (state == 3) + "  ");
-        return (state == 3);
-    }
-}
-
-`// 2. Bury implementation`
-
-`abstract class StrategySearch implements Strategy {`
-
-    // 3. Template Method
-
-    public void solve() {
-
-        while (true) {
-            preProcess();
-            if (search()) {
-                break;
-           }
-
-            postProcess();
-
+    private $strategy = NULL; 
+    //bookList is not instantiated at construct time
+    public function __construct($strategy_ind_id) {
+        switch ($strategy_ind_id) {
+            case "C": 
+                $this->strategy = new StrategyCaps();
+            break;
+            case "E": 
+                $this->strategy = new StrategyExclaim();
+            break;
+            case "S": 
+                $this->strategy = new StrategyStars();
+            break;
         }
     }
+    public function showBookTitle($book) {
+      return $this->strategy->showTitle($book);
+    }
 
-    abstract void preProcess();
-    abstract boolean search();
-    abstract void postProcess();
 `}`
 
-`@SuppressWarnings("ALL")`
+`interface StrategyInterface {`
 
-`class BAR extends StrategySearch {`
+    public function showTitle($book_in);
 
-    `private int state = 1;`
-
-    protected void preProcess()  {
-        System.out.print("PreProcess  ");
-    }
-
-    protected void postProcess() {
-        System.out.print("PostProcess  ");
-    }
-
-    protected boolean search() {
-        System.out.print("Search-" + state++ + "  ");
-        return state == 3 ? true : false;
-    }
 `}`
 
-`// 4. Clients couple strictly to the interface`
+`class StrategyCaps implements StrategyInterface {`
 
-`public class StrategyDemo {`
-
-   `// client code here`
-
-    private static void execute(Strategy strategy) {
-
-        strategy.solve();
-
+    public function showTitle($book_in) {
+        $title = $book_in->getTitle();
+        $this->titleCount++;
+        return strtoupper ($title);
     }
 
-    public static void main( String[] args ) {
-        Strategy[] algorithms = {new FOO(), new BAR()};
-        for (Strategy algorithm : algorithms) {
-            execute(algorithm);
-        }
-    }
 `}`
 
-### Output
-_start  nextTry-1  isSolution-false  nextTry-2  isSolution-true  stop_
+`class StrategyExclaim implements StrategyInterface {`
 
-_preProcess  search-1  postProcess  preProcess  search-2_
+    public function showTitle($book_in) {
+        $title = $book_in->getTitle();
+        $this->titleCount++;
+        return Str_replace(' ','!',$title);
+    }
 
+`}`
+
+`class StrategyStars implements StrategyInterface {`
+
+    public function showTitle($book_in) {
+        $title = $book_in->getTitle();
+        $this->titleCount++;
+        return Str_replace(' ','*',$title);
+    }
+
+`}`
+
+`class Book {`
+
+    private $author;
+    private $title;
+    function __construct($title_in, $author_in) {
+        $this->author = $author_in;
+        $this->title  = $title_in;
+    }
+    function getAuthor() {
+        return $this->author;
+    }
+    function getTitle() {
+        return $this->title;
+    }
+    function getAuthorAndTitle() {
+        return $this->getTitle() . ' by ' . $this->getAuthor();
+    }
+
+`}`
+
+    writeln('BEGIN TESTING STRATEGY PATTERN');
+    writeln('');
+
+    $book = new Book('PHP for Cats','Larry Truett');
+    
+    $strategyContextC = new StrategyContext('C');
+    $strategyContextE = new StrategyContext('E');
+    $strategyContextS = new StrategyContext('S');
+    
+    writeln('test 1 - show name context C');
+    writeln($strategyContextC->showBookTitle($book));
+    writeln('');
+
+    writeln('test 2 - show name context E');
+    writeln($strategyContextE->showBookTitle($book));
+    writeln('');
+    
+    writeln('test 3 - show name context S');
+    writeln($strategyContextS->showBookTitle($book));
+    writeln('');
+
+    writeln('END TESTING STRATEGY PATTERN');
+
+    function writeln($line_in) {
+        echo $line_in."<br/>";
+    }
+
+`?>`
+### Salida
+    BEGIN TESTING STRATEGY PATTERN
+
+    test 1 - show name context C
+    PHP FOR CATS
+
+    test 2 - show name context E
+    PHP!for!Cats
+
+    test 3 - show name context S
+    PHP*for*Cats
+
+    END TESTING STRATEGY PATTERN
 ### Bibliografía
 https://sourcemaking.com/design_patterns/strategy
