@@ -18,7 +18,7 @@ Existen varias opciones, como conducir el propio automóvil, tomar un taxi, un s
 ### Code
 En el Patrón de estrategia, un contexto elegirá la extensión concreta apropiada de una interfaz de clase.
 
-En este ejemplo, la _StrategyContextclase_ fijará una estrategia de _StrategyCaps_, _StrategyExclaimo _ _StrategyStarsen_ función de un parámetro _StrategyContext_ recibe en instanciación. Cuando el método _showName()_ es llamado en _StrategyContextlo_ llamará al método _showName()_ en la estrategia que se establece.
+En este ejemplo, la _StrategyContextclase_ fijará una estrategia de _StrategyCaps_, _StrategyExclaimo_  _StrategyStarsen_ función de un parámetro _StrategyContext_ recibe en instanciación. Cuando el método _showName()_ es llamado en _StrategyContextlo_ llamará al método _showName()_ en la estrategia que se establece.
 
 `<?php`
 
