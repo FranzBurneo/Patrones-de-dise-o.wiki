@@ -7,144 +7,82 @@ El patrón de adaptador funciona como un puente entre dos interfaces incompatibl
 
 Este patrón involucra una sola clase que se encarga de unir funcionalidades de interfaces independientes o incompatibles. Un ejemplo de la vida real podría ser el caso de un lector de tarjetas que actúa como adaptador entre la tarjeta de memoria y una computadora portátil. Conecta la tarjeta de memoria al lector de tarjetas y el lector de tarjetas a la computadora portátil para que la tarjeta de memoria se pueda leer a través de la computadora portátil.
 ## Estructura
-![](https://www.tutorialspoint.com/design_pattern/images/adapter_pattern_uml_diagram.jpg)
-Tenemos una interfaz _MediaPlayer_ y una clase concreta _AudioPlayer_ que implementa la interfaz _MediaPlayer_ . AudioPlayer puede reproducir archivos de audio en formato mp3 de forma predeterminada.
+A continuación, el método _display()_  de un componente _Rectangle _ heredado espera recibir parámetros "x, y, w, h". Pero el cliente quiere pasar "xey superior izquierda" y "xey inferior derecha". Esta incongruencia se puede conciliar agregando un nivel adicional de direccionamiento indirecto, es decir, un objeto Adaptador.
 
-Tenemos otra interfaz _AdvancedMediaPlayer_ y clases concretas que implementan la interfaz _AdvancedMediaPlayer_ . Estas clases pueden reproducir archivos en formato vlc y mp4.
+![](https://sourcemaking.com/files/v2/content/patterns/Adapter_1.png)
 
-Queremos que _AudioPlayer_ también reproduzca otros formatos. Para lograr esto, hemos creado una clase de adaptador MediaAdapter que implementa la interfaz _MediaPlayer_ y usa objetos _AdvancedMediaPlayer_ para reproducir el formato requerido.
+El adaptador también se puede considerar como un "contenedor".
 
-_AudioPlayer_ usa la clase de adaptador _MediaAdapter_ pasándole el tipo de audio deseado sin conocer la clase real que puede reproducir el formato deseado. _AdapterPatternDemo_ , nuestra clase de demostración utilizará la clase _AudioPlayer_ para reproducir varios formatos.
-## Interfaces
-### _MediaPlayer.java_
-`public interface MediaPlayer {`
+![](https://sourcemaking.com/files/v2/content/patterns/Adapter.png)
+## Ejemplo
+El patrón Adaptador permite que las clases que de otro modo serían incompatibles trabajen juntas al convertir la interfaz de una clase en una interfaz esperada por los clientes. Las llaves de tubo proporcionan un ejemplo del adaptador. Un enchufe se conecta a un trinquete, siempre que el tamaño de la unidad sea el mismo. Los tamaños de impulsión típicos en los Estados Unidos son 1/2 "y 1/4". Obviamente, un trinquete de transmisión de 1/2 "no encajará en un dado de transmisión de 1/4" a menos que se utilice un adaptador. Un adaptador de 1/2 "a 1/4" tiene una conexión hembra de 1/2 "para encajar en el trinquete impulsor de 1/2" y una conexión macho de 1/4 "para encajar en el dado de impulsión de 1/4".
 
-   `public void play(String audioType, String fileName);`
+![](https://sourcemaking.com/files/v2/content/patterns/Adapter_example1.png)
+## Code
+En el patrón de diseño del adaptador, una clase convierte la interfaz de una clase en lo que espera otra clase.
 
-`}`
-### _AdvancedMediaPlayer.java_
-`public interface AdvancedMediaPlayer {`
+En este ejemplo tenemos una _SimpleBookclase _ que tiene métodos _getAuthor()_ y _getTitle()_. El cliente espera un método _getAuthorAndTitle()_. Para "adaptar" _SimpleBook _para testAdapter tenemos una clase de adaptador _BookAdapter_, que toma una instancia de _SimpleBooky _usa los métodos _SimpleBook __getAuthor()_ y _getTitle()_ en su propio método _getAuthorAndTitle()_.
 
-   `public void playVlc(String fileName);`
+Los adaptadores son útiles si desea utilizar una clase que no tiene los métodos exactos que necesita y no puede cambiar la clase original. El adaptador puede tomar los métodos a los que puede acceder en la clase original y adaptarlos a los métodos que necesite.
 
-   `public void playMp4(String fileName);`
+`<?php`
 
-`}`
-## Clases implementando _AdvancedMediaPlayer_
-### _VlcPlayer.java_
-`public class VlcPlayer implements AdvancedMediaPlayer{`
+`class SimpleBook {`
 
-   `@Override`
-
-   `public void playVlc(String fileName) {`
-
-      `System.out.println("Playing vlc file. Name: "+ fileName);
-		`
-   `}`
-
-   `@Override`
-
-   `public void playMp4(String fileName) {`
-
-      `//do nothing`
-
-   `}`
+    private $author;
+    private $title;
+    function __construct($author_in, $title_in) {
+        $this->author = $author_in;
+        $this->title  = $title_in;
+    }
+    function getAuthor() {
+        return $this->author;
+    }
+    function getTitle() {
+        return $this->title;
+    }
 
 `}`
-### _Mp4Player.java_
-`public class Mp4Player implements AdvancedMediaPlayer{`
 
-   `@Override`
+`class BookAdapter {`
 
-   `public void playVlc(String fileName) {`
-
-      `//do nothing`
-
-   `}`
-
-   `@Override`
-
-   `public void playMp4(String fileName) {`
-
-      `System.out.println("Playing mp4 file. Name: "+ fileName);		`
-   `}`
+    private $book;
+    function __construct(SimpleBook $book_in) {
+        $this->book = $book_in;
+    }
+    function getAuthorAndTitle() {
+        return $this->book->getTitle().' by '.$this->book->getAuthor();
+    }
 
 `}`
-## Clase implementando _MediaPlayer_
-### _MediaAdapter.java_
-`public class MediaAdapter implements MediaPlayer {`
+### Cliente
+`  writeln('BEGIN TESTING ADAPTER PATTERN');`
 
-   `AdvancedMediaPlayer advancedMusicPlayer;`
+`  writeln('');`
 
-   `public MediaAdapter(String audioType){`
-   
-      if(audioType.equalsIgnoreCase("vlc") ){
-         advancedMusicPlayer = new VlcPlayer();			`
-         
-      }else if (audioType.equalsIgnoreCase("mp4")){
-         advancedMusicPlayer = new Mp4Player();
-      }	
-   `}`
+  `$book = new SimpleBook("Gamma, Helm, Johnson, and Vlissides", "Design Patterns");`
 
-   `@Override`
-   `public void play(String audioType, String fileName) {`
-   
-      if(audioType.equalsIgnoreCase("vlc")){
-         advancedMusicPlayer.playVlc(fileName);
-      }
-      else if(audioType.equalsIgnoreCase("mp4")){
-         advancedMusicPlayer.playMp4(fileName);
-      }
-`   }`
-`}`
-## Clase implementado _MediaPlayer_
-### AudioPlayer.java_
-`public class AudioPlayer implements MediaPlayer {`
-   `MediaAdapter mediaAdapter; `
+  `$bookAdapter = new BookAdapter($book);`
 
-   `@Override`
-  
- `public void play(String audioType, String fileName) {		`
+  `writeln('Author and Title: '.$bookAdapter->getAuthorAndTitle());`
 
-      //inbuilt support to play mp3 music files
-      if(audioType.equalsIgnoreCase("mp3")){
-         System.out.println("Playing mp3 file. Name: " + fileName);			`
-      } 
-      
-      //mediaAdapter is providing support to play other file formats
-      else if(audioType.equalsIgnoreCase("vlc") || audioType.equalsIgnoreCase("mp4")){
-         mediaAdapter = new MediaAdapter(audioType);
-         mediaAdapter.play(audioType, fileName);
-      }
-      
-      else{
-         System.out.println("Invalid media. " + audioType + " format not supported");`
-      }
-   `}   `
-`}`
-## AudioPlayer utilizado para producir diferentes formatos de audio
-### _AdapterPatternDemo.java_
-`public class AdapterPatternDemo {`
+  `writeln('');`
 
-   `public static void main(String[] args) {`
+`  writeln('END TESTING ADAPTER PATTERN');`
 
-      AudioPlayer audioPlayer = new AudioPlayer();
+`  function writeln($line_in) {`
 
-      audioPlayer.play("mp3", "beyond the horizon.mp3");
-      audioPlayer.play("mp4", "alone.mp4");
-      audioPlayer.play("vlc", "far far away.vlc");
-      audioPlayer.play("avi", "mind me.avi");
-   `}`
-`}`
-## Verificar la salida
-### _output_
-_Playing mp3 file. Name: beyond the horizon.mp3_
+    `echo $line_in."<br/>";`
 
-_Playing mp4 file. Name: alone.mp4_
+  `}`
 
-_Playing vlc file. Name: far far away.vlc_
+`?>`
+### Salida
+_BEGIN TESTING ADAPTER PATTERN_
 
-_Invalid media. avi format not supported_
+_Author and Title: Design Patterns by Gamma, Helm, Johnson, and Vlissides_
+
+_END TESTING ADAPTER PATTERN_
 
 ### Bibliografía
-https://www.tutorialspoint.com/design_pattern/adapter_pattern.htm
+https://sourcemaking.com/design_patterns/adapter
