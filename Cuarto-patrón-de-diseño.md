@@ -1,5 +1,6 @@
 # Singleton
 ![](https://refactoring.guru/images/patterns/content/singleton/singleton.png)
+
 Singleon pertenece a los patrones de diseño de creación, este patrón permite asegurarse que la clase tenga una sola instancia, al tiempo que proporciona un punto de acceso global a esta instancia.
 ## Problema
 La aplicación tiene la necesidad de usar una y solo una instancia de un objeto. Además, la inicialización diferida y el acceso global son necesarios.
