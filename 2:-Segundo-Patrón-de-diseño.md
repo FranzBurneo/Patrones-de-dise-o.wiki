@@ -56,25 +56,20 @@ Los adaptadores son útiles si desea utilizar una clase que no tiene los método
 
 `}`
 ### Cliente
-`  writeln('BEGIN TESTING ADAPTER PATTERN');`
 
-`  writeln('');`
+    writeln('BEGIN TESTING ADAPTER PATTERN');
+    writeln('');
 
-  `$book = new SimpleBook("Gamma, Helm, Johnson, and Vlissides", "Design Patterns");`
+    $book = new SimpleBook("Gamma, Helm, Johnson, and Vlissides", "Design Patterns");
+    $bookAdapter = new BookAdapter($book);
+    writeln('Author and Title: '.$bookAdapter->getAuthorAndTitle());
+    writeln('');
 
-  `$bookAdapter = new BookAdapter($book);`
+    writeln('END TESTING ADAPTER PATTERN');
 
-  `writeln('Author and Title: '.$bookAdapter->getAuthorAndTitle());`
-
-  `writeln('');`
-
-`  writeln('END TESTING ADAPTER PATTERN');`
-
-`  function writeln($line_in) {`
-
-    `echo $line_in."<br/>";`
-
-  `}`
+    function writeln($line_in) {
+        echo $line_in."<br/>";
+    }
 
 `?>`
 ### Salida
