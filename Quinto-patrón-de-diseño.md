@@ -11,5 +11,58 @@ Este patrón utiliza el uso compartido para admitir una gran cantidad de objetos
 ## Estructura
 Los Flyweight se alamacenan en el repositorio de un Factory. El cliente no crea los Flyweights pero los solicita a Factory. Cada Flyweight no se puede sostener por sí solo. Cualquier atributo que hace imposible compartirlo debe ser proporcionado por el cliente siempre que se haga una solicitud de Flyweight. Si el contexto se presta a una "economy of scale" (el cliente puede calcular o buscar los atributos necesarios), entonces el patrón Flyweight ofrece el aplacamiento adecuado.
 
+![](https://sourcemaking.com/files/v2/content/patterns/Flyweight1.png)
+
+Los _Ant_, _Locust_ y _Cockroach_ las clases pueden ser "ligero" debido a que su estado de la instancia especígica ha sido de-encapsulated, o exterioriza, y deben ser suministrados por el cliente.
+
+![](https://sourcemaking.com/files/v2/content/patterns/Flyweight_1.png)
+## Ejemplo
+Se utiliza el uso compartido para admitir una gran cantidad de objetos detallados de manera eficiente
+`import abc`
+
+`class FlyweightFactory:`
+
+Cree y administre objetos de Flyweight. Asegúrese de que los Flyweights se compartan correctamente. Cuando un cliente solicita un Flyweight, el objeto FlyweightFactory proporciona una instancia existente o crea una, si no existe ninguna.
+
+    def __init__(self):
+        self._flyweights = {}
+
+    def get_flyweight(self, key):
+        try:
+            flyweight = self._flyweights[key]
+        except KeyError:
+            flyweight = ConcreteFlyweight()
+            self._flyweights[key] = flyweight
+        return flyweight
+
+`class Flyweight(metaclass=abc.ABCMeta):`
+
+Declaramos una interfaz a través de la cual los Flyweight puedan recibir y actuar en estado extrínseco.
+
+    def __init__(self):
+        self.intrinsic_state = None
+
+    @abc.abstractmethod
+    def operation(self, extrinsic_state):
+        pass
+
+`class ConcreteFlyweight(Flyweight):`
+
+Se implementa la interfaz Flyweight y se agrega almacenamiento para el estado intrínseco, si lo hay. Un objeto ConcreteFlyweight debe poder compartirse. Ningun estado almacenado debe ser intrínseco; es decir, debe ser independiente del contexto del objeto ConcreteFlyweight.
+
+    def operation(self, extrinsic_state):
+        pass
+
+`def main():`
+
+    flyweight_factory = FlyweightFactory()
+    concrete_flyweight = flyweight_factory.get_flyweight("key")
+    concrete_flyweight.operation(None)
+
+
+`if __name__ == "__main__":`
+
+    main()
+
 ### Bibliografía 
 https://sourcemaking.com/design_patterns/flyweight
