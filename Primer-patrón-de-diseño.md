@@ -3,7 +3,7 @@
 
 Abstract Factory pertenece al grupo de los patrones de diseño de creación, este patrón permite la producción de familias de objetos relacionados sin especificar clases en concreto.
 ## Problema
-Para realizar una plataforma - aplicación portátil, se debe encapsular las dependencias de la plataforma. Estas "plataformas" pueden incluir: sistema de ventanas, sistema operativo, base de datos, etc. Con demasiada frecuencia, esta encapsulación no está diseñada de antemano, y muchas _#ifdef_ declaraciones de casos con opciones para todas las plataformas soportadas actualmente comienzan a procrearse como conejos a lo largo del código.
+Para realizar una plataforma - aplicación portátil, se debe encapsular las dependencias de la plataforma. Estas "plataformas" pueden incluir: windowing system, sistema operativo, base de datos, etc. Con demasiada frecuencia, esta encapsulación no está diseñada de antemano, y muchas _#ifdef_ declaraciones de casos con opciones para todas las plataformas soportadas actualmente comienzan a procrearse como conejos a lo largo del código.
 ## Usabilidad
 Se usa Abstract Factory cuando su código necesite trabajar con varias familias de productos relacionados, pero no desea que dependa de las clases concretas de esos productos; pueden ser desconocidos de antemano o simplemente desea permitir una futura extensibilidad.
 ## Estructura
